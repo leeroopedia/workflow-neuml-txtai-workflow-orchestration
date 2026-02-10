@@ -1,0 +1,24 @@
+# LLM Processing Pipeline Configuration
+# =======================================
+# Extracts text from URLs and processes with an LLM.
+
+pipelines:
+  textractor:
+    type: textractor
+    paragraphs: true
+
+  llm:
+    type: llm
+    path: google/flan-t5-base
+
+tasks:
+  - pipeline: textractor
+    type: url
+
+  - pipeline: llm
+    type: task
+
+workflow:
+  name: url-to-llm
+  batch: 5
+  workers: null

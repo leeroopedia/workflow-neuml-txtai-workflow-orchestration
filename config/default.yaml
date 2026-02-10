@@ -1,0 +1,27 @@
+# Default Workflow Orchestration Configuration
+# ==============================================
+# This configuration defines a text summarization workflow
+# that extracts text from URLs and summarizes the content.
+
+pipelines:
+  textractor:
+    type: textractor
+    paragraphs: true
+
+  summarizer:
+    type: summary
+    path: sshleifer/distilbart-cnn-12-6
+    minlength: 30
+    maxlength: 150
+
+tasks:
+  - pipeline: textractor
+    type: url
+
+  - pipeline: summarizer
+    type: task
+
+workflow:
+  name: url-summarization
+  batch: 10
+  workers: null

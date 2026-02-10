@@ -1,0 +1,30 @@
+# Translation Pipeline Configuration
+# ====================================
+# Extracts text from files, summarizes, and translates to Spanish.
+
+pipelines:
+  textractor:
+    type: textractor
+    sentences: true
+
+  summarizer:
+    type: summary
+    path: sshleifer/distilbart-cnn-12-6
+
+  translator:
+    type: translation
+
+tasks:
+  - pipeline: textractor
+    type: file
+
+  - pipeline: summarizer
+    type: task
+
+  - pipeline: translator
+    type: task
+
+workflow:
+  name: extract-summarize-translate
+  batch: 20
+  workers: null

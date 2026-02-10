@@ -1,0 +1,11 @@
+# Core dependency
+txtai[pipeline]>=8.0.0
+
+# Configuration
+pyyaml>=6.0
+
+# Scheduling (optional - required for cron-based scheduling)
+croniter>=1.3.0
+
+# Testing
+pytest>=7.0.0
